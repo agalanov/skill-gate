@@ -23,7 +23,7 @@ SkillGate is a comprehensive freelance platform that combines project management
 ## Tech Stack
 
 ### Backend
-- **Node.js** with Express
+- **Node.js** with Express and TypeScript
 - **PostgreSQL** with Knex.js ORM
 - **Redis** for caching and sessions
 - **Socket.io** for real-time communication
@@ -147,24 +147,28 @@ The application uses the following main tables:
 skill-gate/
 ├── backend/
 │   ├── src/
-│   │   ├── controllers/    # Route handlers
-│   │   ├── middleware/     # Auth, validation, error handling
-│   │   ├── models/         # Database models
-│   │   ├── routes/         # API routes
-│   │   ├── services/       # Business logic
-│   │   └── utils/          # Helper functions
+│   │   ├── controllers/    # Route handlers (TypeScript)
+│   │   ├── middleware/     # Auth, validation, error handling (TypeScript)
+│   │   ├── models/         # Database models (TypeScript)
+│   │   ├── routes/         # API routes (TypeScript)
+│   │   ├── services/       # Business logic (TypeScript)
+│   │   ├── types/          # TypeScript type definitions
+│   │   └── utils/          # Helper functions (TypeScript)
 │   ├── knex/
 │   │   ├── migrations/     # Database migrations
 │   │   └── seeds/          # Database seeds
+│   ├── tsconfig.json       # TypeScript configuration
 │   └── package.json
 ├── frontend/
 │   ├── src/
-│   │   ├── components/     # Reusable UI components
-│   │   ├── pages/          # Page components
-│   │   ├── store/          # Redux store
-│   │   ├── services/       # API services
-│   │   ├── hooks/          # Custom hooks
-│   │   └── utils/          # Helper functions
+│   │   ├── components/     # Reusable UI components (TypeScript)
+│   │   ├── pages/          # Page components (TypeScript)
+│   │   ├── store/          # Redux store (TypeScript)
+│   │   ├── services/       # API services (TypeScript)
+│   │   ├── hooks/          # Custom hooks (TypeScript)
+│   │   ├── types/          # TypeScript type definitions
+│   │   └── utils/          # Helper functions (TypeScript)
+│   ├── tsconfig.json       # TypeScript configuration
 │   └── package.json
 └── README.md
 ```
@@ -184,9 +188,40 @@ cd backend && npm test
 # Frontend tests
 cd frontend && npm test
 
+# Type checking
+cd backend && npm run build
+cd frontend && npm run type-check
+
 # End-to-end tests
 npm run test:e2e
 ```
+
+## TypeScript Migration
+
+The project has been fully migrated to TypeScript for enhanced type safety and developer experience:
+
+### Backend TypeScript Features
+- **Strict Type Checking**: All controllers, middleware, and routes are fully typed
+- **Interface Definitions**: Comprehensive type definitions for all data models
+- **Generic API Responses**: Typed API response structures
+- **Enhanced Error Handling**: Type-safe error handling middleware
+
+### Frontend TypeScript Features
+- **React Components**: Fully typed React components and hooks
+- **Redux Store**: Type-safe Redux slices and state management
+- **API Services**: Typed API service functions
+- **Custom Hooks**: Type-safe custom hooks with proper return types
+
+### TypeScript Configuration
+- **Backend**: `tsconfig.json` with strict mode and Node.js target
+- **Frontend**: `tsconfig.json` with React JSX support and strict mode
+- **Shared Types**: Common type definitions in `src/types/index.ts`
+
+### Benefits
+- **Type Safety**: Catch errors at compile time instead of runtime
+- **Better IDE Support**: Enhanced autocompletion and refactoring
+- **Code Documentation**: Types serve as documentation
+- **Maintainability**: Easier to maintain and scale the codebase
 
 ## Deployment
 
